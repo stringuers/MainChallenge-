@@ -183,7 +183,7 @@ export const FUTURES: Exhibit[] = [
         url: 'https://doi.org/10.1088/1538-3873/acd1b5',
       },
     ],
-    interactive: 'future',
+    interactive: 'spectrum+future',
     asset: ORIGINAL,
   },
   {

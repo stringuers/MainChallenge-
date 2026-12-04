@@ -36,7 +36,11 @@ export function go(path: string) {
   window.location.hash = path;
 }
 
-/** Met à jour l'adresse sans déclencher de navigation (utilisé par la chronologie pendant le défilement). */
+/**
+ * Met à jour l'adresse sans créer d'entrée d'historique ni redessiner (sélection dans la frise).
+ * Le chemin mémorisé suit, pour qu'un lien vers l'ancienne adresse redevienne une vraie navigation.
+ */
 export function replaceSilently(path: string) {
-  history.replaceState(null, '', `#${path}`);
+  history.replaceState(history.state, '', `#${path}`);
+  current = path;
 }

@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from '../lib/hooks';
 import { sound } from '../lib/sound';
 
-const N = 480;
-const T_MERGE = 0.8;
+export const N = 480;
+export const T_MERGE = 0.8;
 
 /**
  * Modèle pédagogique d'une fusion de trous noirs.
@@ -11,8 +11,9 @@ const T_MERGE = 0.8;
  * entre les deux astres décroît comme (temps restant)^(1/4) — les lois de la phase de spirale.
  * La fusion et le retour au calme sont stylisés. Ce n'est pas le signal mesuré par LIGO.
  */
-function model() {
+export function chirpModel() {
   const h: number[] = [];
+  const amp: number[] = [];
   const orbit: number[] = [];
   const sep: number[] = [];
   const freq: number[] = [];
@@ -33,15 +34,29 @@ function model() {
     }
     phase += f / (N - 1);
     h.push(a * Math.sin(2 * Math.PI * phase));
+    amp.push(a);
     orbit.push(Math.PI * phase);
     freq.push(f);
   }
-  return { h, orbit, sep, freq };
+  return { h, amp, orbit, sep, freq };
+}
+
+/** Étape et texte de la séquence à l'instant t (0 → 1). */
+export function chirpPhase(t: number): { label: string; text: string } {
+  const merged = t >= T_MERGE;
+  const label = t < 0.55 ? 'Spirale lente' : !merged ? 'Spirale finale : la fréquence s’emballe' : t < T_MERGE + 0.06 ? 'Fusion' : 'Retour au calme : un seul trou noir';
+  const text =
+    t < 0.55
+      ? 'Deux trous noirs, d’environ 36 et 29 fois la masse du Soleil, tournent l’un autour de l’autre. Ils perdent de l’énergie sous forme d’ondes gravitationnelles et se rapprochent.'
+      : !merged
+        ? 'Plus ils sont proches, plus ils tournent vite, plus l’onde est aiguë et intense. Dans le signal réel, la fréquence passe de 35 à 250 hertz en deux dixièmes de seconde.'
+        : 'Les deux astres fusionnent en un trou noir d’environ 62 masses solaires. Les trois masses solaires manquantes sont parties en ondes gravitationnelles.';
+  return { label, text };
 }
 
 export function Chirp({ onEngage }: { onEngage: () => void }) {
   const reduced = useReducedMotion();
-  const m = useMemo(model, []);
+  const m = useMemo(chirpModel, []);
   const [t, setT] = useState(0.12);
   const [playing, setPlaying] = useState(false);
   const raf = useRef(0);
@@ -80,13 +95,7 @@ export function Chirp({ onEngage }: { onEngage: () => void }) {
   const merged = t >= T_MERGE;
   const R = 62 * m.sep[i];
   const a = m.orbit[i];
-  const phaseLabel = t < 0.55 ? 'Spirale lente' : !merged ? 'Spirale finale : la fréquence s’emballe' : t < T_MERGE + 0.06 ? 'Fusion' : 'Retour au calme : un seul trou noir';
-  const text =
-    t < 0.55
-      ? 'Deux trous noirs, d’environ 36 et 29 fois la masse du Soleil, tournent l’un autour de l’autre. Ils perdent de l’énergie sous forme d’ondes gravitationnelles et se rapprochent.'
-      : !merged
-        ? 'Plus ils sont proches, plus ils tournent vite, plus l’onde est aiguë et intense. Dans le signal réel, la fréquence passe de 35 à 250 hertz en deux dixièmes de seconde.'
-        : 'Les deux astres fusionnent en un trou noir d’environ 62 masses solaires. Les trois masses solaires manquantes sont parties en ondes gravitationnelles.';
+  const { label: phaseLabel, text } = chirpPhase(t);
 
   const engage = () => onEngage();
 

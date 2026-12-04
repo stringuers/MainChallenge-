@@ -40,7 +40,7 @@ function view(parts: string[]) {
     case 'observatoire':
       return <Observatory />;
     case 'chronologie':
-      return <Timeline year={b ? Number(b) : undefined} />;
+      return <Timeline year={b ? Number(b) : undefined} id={parts[2]} />;
     case 'mondes':
       return b ? <WorldPage id={b} key={b} /> : <WorldsIndex />;
     case 'expo':

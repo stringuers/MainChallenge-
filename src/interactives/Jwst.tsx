@@ -1,45 +1,12 @@
 import { Component, Suspense, lazy, useState } from 'react';
 import type { ReactNode } from 'react';
 import { use3D, useReducedMotion } from '../lib/hooks';
+import { JWST_PARTS, JWST_VIEWS } from './jwstData';
 
 const Scene = lazy(() => import('./JwstScene'));
 
-const PARTS = [
-  {
-    id: 'primary',
-    name: 'Miroir primaire',
-    text: 'Dix-huit segments hexagonaux en béryllium, recouverts d’une très fine couche d’or qui réfléchit particulièrement bien l’infrarouge. Assemblés, ils forment un miroir de 6,5 mètres.',
-  },
-  {
-    id: 'secondary',
-    name: 'Miroir secondaire',
-    text: 'Porté par trois bras dépliés dans l’espace, il renvoie la lumière collectée vers les instruments, à travers l’ouverture au centre du miroir primaire.',
-  },
-  {
-    id: 'shield',
-    name: 'Bouclier thermique',
-    text: 'Cinq couches d’un film plus fin qu’un cheveu, sur une surface comparable à un court de tennis. Côté Soleil, il fait chaud ; côté télescope, la température descend vers −230 °C.',
-  },
-  {
-    id: 'isim',
-    name: 'Module d’instruments',
-    text: 'Derrière le miroir, quatre instruments scientifiques — NIRCam, NIRSpec, MIRI et FGS/NIRISS — réalisent images et spectres dans l’infrarouge.',
-  },
-  {
-    id: 'bus',
-    name: 'Plateforme et panneau solaire',
-    text: 'Côté chaud, sous le bouclier : l’ordinateur de bord, la propulsion, les communications avec la Terre et le panneau solaire qui alimente l’ensemble.',
-  },
-];
-
-/** Orientation de consultation [inclinaison, rotation] par composant. */
-const VIEWS: Record<string, [number, number]> = {
-  primary: [0.12, -0.35],
-  secondary: [0.1, -1.2],
-  shield: [0.75, -0.6],
-  isim: [0.2, 2.5],
-  bus: [-0.75, -0.7],
-};
+const PARTS = JWST_PARTS;
+const VIEWS = JWST_VIEWS;
 
 class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -52,7 +19,7 @@ class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { fa
 }
 
 /** Représentation SVG équivalente : mêmes composants, même sélection, sans WebGL. */
-function Flat({ selected, onSelect }: { selected: string | null; onSelect: (id: string) => void }) {
+export function JwstFlat({ selected, onSelect }: { selected: string | null; onSelect: (id: string) => void }) {
   const s = 26;
   const hexes: [number, number][] = [];
   for (let q = -2; q <= 2; q++)
@@ -113,7 +80,7 @@ export function Jwst({ onEngage }: { onEngage: () => void }) {
     });
   };
 
-  const flat = <Flat selected={selected} onSelect={select} />;
+  const flat = <JwstFlat selected={selected} onSelect={select} />;
   return (
     <div className="ix ix-jwst">
       <div className="ix-stage ix-stage-tall" role="img" aria-label={`Modèle simplifié du télescope spatial James Webb. ${part ? `${part.name} : ${part.text}` : 'Aucun composant sélectionné.'}`}>

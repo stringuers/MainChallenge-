@@ -1,10 +1,12 @@
 import { Suspense, useCallback, useEffect, useRef } from 'react';
+import type { MouseEvent } from 'react';
 import { ARCHETYPE_LABEL, EVIDENCE_HELP, connectionsOf, exhibit, isFuture, neighbours, otherEnd, worldOf } from '../data';
 import { CHALLENGE_MODULES } from '../data/modules';
 import { EvidenceTag, ExhibitEntry, Locator } from '../components/Evidence';
 import { ExhibitInteractive } from '../interactives';
 import { useDocumentTitle } from '../lib/hooks';
 import { href } from '../lib/router';
+import { openedFromTimeline, timelinePath } from '../lib/timeline';
 import { sound } from '../lib/sound';
 import { actions, notify, useAtlas } from '../lib/store';
 
@@ -54,6 +56,13 @@ export default function ExhibitView({ id }: { id: string }) {
   const restored = !!discovered[e.id];
   const isSaved = saved.includes(e.id);
   const mods = CHALLENGE_MODULES.filter((m) => m.slot === 'exhibit');
+  const tlPath = timelinePath({ year: e.year, id: e.id });
+  // ouverte depuis la frise : le retour reprend l'entrée d'historique (même jalon, même position)
+  const backToTimeline = (ev: MouseEvent) => {
+    if (!openedFromTimeline(e.id) || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    history.back();
+  };
 
   const sections = [
     { k: 'defi', h: 'Quel était le défi ?', t: e.challenge },
@@ -67,7 +76,12 @@ export default function ExhibitView({ id }: { id: string }) {
   return (
     <article className={`expo expo-${e.world}${future ? ' is-future' : ''}`} key={e.id}>
       <header className="expo-head">
-        <Locator items={[{ label: 'Observatoire', to: '/observatoire' }, { label: w.name, to: `/mondes/${w.id}` }, e.short]} />
+        <div className="expo-topline">
+          <a className="expo-back" href={href(tlPath)} onClick={backToTimeline}>
+            <span aria-hidden="true">←</span> Frise du temps · {e.year}
+          </a>
+          <Locator items={[{ label: 'Chronologie', to: tlPath }, { label: w.name, to: `/mondes/${w.id}` }, e.short]} />
+        </div>
         <p className="expo-year" aria-hidden="true">
           {e.year}
         </p>
@@ -186,8 +200,8 @@ export default function ExhibitView({ id }: { id: string }) {
         ) : (
           <span />
         )}
-        <a href={href(`/chronologie/${e.year}`)} className="nx nx-mid">
-          <span>Replacer dans le fleuve du temps</span>
+        <a href={href(tlPath)} className="nx nx-mid" onClick={backToTimeline}>
+          <span>Replacer dans la frise du temps</span>
           <strong>{e.year}</strong>
         </a>
         {next ? (

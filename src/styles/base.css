@@ -62,9 +62,6 @@
 .journal,
 .graph,
 .page,
-.flow-head,
-.era-head-histoire,
-.year-histoire,
 .world-section:not(.world-futures),
 .search {
   --fg: var(--read-fg);

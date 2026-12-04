@@ -4,6 +4,7 @@ import { WORLDS, YEAR_END, YEAR_PIVOT, YEAR_START, YEARS } from '../data';
 import { FRAGMENTS, RING_THICK, fragmentCentre, fragmentOutline, ringRadius, yearAngle, yearEdge } from '../lib/sculpture';
 import { PALETTE, createStage, dragInertia, glowTexture } from '../three/stage';
 import { go } from '../lib/router';
+import { artifact, edges } from '../three/motifs';
 
 interface Props {
   discovered: Record<string, number>;
@@ -13,89 +14,6 @@ interface Props {
 const S = 2.5; // rayon de la sculpture, en unités de scène
 const ORBIT_R = 4.9;
 const ANCHORS = [YEAR_START, YEAR_PIVOT, YEAR_END];
-
-function edges(geo: THREE.BufferGeometry, color: number, opacity: number, dashed = false) {
-  const e = new THREE.EdgesGeometry(geo, 20);
-  const mat = dashed
-    ? new THREE.LineDashedMaterial({ color, transparent: true, opacity, dashSize: 0.07, gapSize: 0.05 })
-    : new THREE.LineBasicMaterial({ color, transparent: true, opacity });
-  const l = new THREE.LineSegments(e, mat);
-  if (dashed) l.computeLineDistances();
-  return l;
-}
-
-/** Un artefact procédural distinct par monde — aucun modèle externe. */
-function artifact(world: number): THREE.Group {
-  const g = new THREE.Group();
-  const std = (color: number, o: Partial<THREE.MeshStandardMaterialParameters> = {}) =>
-    new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.15, ...o });
-  switch (world) {
-    case 0: {
-      // Le Vivant : une membrane et son noyau
-      g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.36, 3), std(0xc9705c, { transparent: true, opacity: 0.32, roughness: 0.9 })));
-      g.add(edges(new THREE.IcosahedronGeometry(0.46, 1), PALETTE.ivory, 0.45));
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(0.13, 20, 14), std(PALETTE.amber, { emissive: PALETTE.amber, emissiveIntensity: 0.5 })));
-      break;
-    }
-    case 1: {
-      // L'Intelligence : treillis emboîtés
-      g.add(edges(new THREE.BoxGeometry(0.66, 0.66, 0.66), PALETTE.ivory, 0.75));
-      const inner = edges(new THREE.BoxGeometry(0.38, 0.38, 0.38), PALETTE.stone, 0.8);
-      inner.rotation.set(0.6, 0.6, 0);
-      g.add(inner);
-      g.add(edges(new THREE.OctahedronGeometry(0.46), PALETTE.amber, 0.95));
-      break;
-    }
-    case 2: {
-      // La Planète : un globe et ses courbes de niveau
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 20), std(PALETTE.mineral, { roughness: 0.9 })));
-      for (let i = -2; i <= 2; i++) {
-        const lat = i * 0.36;
-        const t = new THREE.Mesh(new THREE.TorusGeometry(Math.cos(lat) * 0.42, 0.006, 6, 64), new THREE.MeshBasicMaterial({ color: PALETTE.ivory, transparent: true, opacity: 0.6 }));
-        t.rotation.x = Math.PI / 2;
-        t.position.y = Math.sin(lat) * 0.42;
-        g.add(t);
-      }
-      g.rotation.z = 0.41;
-      break;
-    }
-    case 3: {
-      // La Transformation : un flux de cuivre
-      g.add(new THREE.Mesh(new THREE.TorusKnotGeometry(0.27, 0.055, 140, 12, 2, 3), std(PALETTE.copper, { metalness: 0.75, roughness: 0.32, emissive: PALETTE.copper, emissiveIntensity: 0.12 })));
-      break;
-    }
-    case 4: {
-      // L'Inconnu : orbites
-      g.add(new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 14), std(PALETTE.ivory, { emissive: PALETTE.ivory, emissiveIntensity: 0.3 })));
-      [0.26, 0.38, 0.5].forEach((r, i) => {
-        const t = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 6, 80), new THREE.MeshBasicMaterial({ color: i === 1 ? PALETTE.amber : 0xa9bdbe }));
-        t.rotation.set(1.1 + i * 0.5, i * 0.9, 0);
-        g.add(t);
-        const body = new THREE.Mesh(new THREE.SphereGeometry(0.03, 10, 8), new THREE.MeshBasicMaterial({ color: PALETTE.ivory }));
-        body.position.set(r, 0, 0);
-        t.add(body);
-      });
-      break;
-    }
-    default: {
-      // L'Humanité : un cercle de présences reliées
-      const pts: THREE.Vector3[] = [];
-      const n = 7;
-      for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2;
-        const p = new THREE.Vector3(Math.cos(a) * 0.4, Math.sin(a * 2) * 0.07, Math.sin(a) * 0.4);
-        const s = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10), std(i % 3 === 0 ? PALETTE.amber : 0xd9a98a, { roughness: 0.8 }));
-        s.position.copy(p);
-        g.add(s);
-        pts.push(p);
-      }
-      const seg: THREE.Vector3[] = [];
-      for (let i = 0; i < n; i++) seg.push(pts[i], pts[(i + 1) % n], pts[i], pts[(i + 3) % n]);
-      g.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg), new THREE.LineBasicMaterial({ color: PALETTE.ivory, transparent: true, opacity: 0.5 })));
-    }
-  }
-  return g;
-}
 
 function circlePoints(r: number, a0 = 0, a1 = Math.PI * 2, n = 160): THREE.Vector3[] {
   const p: THREE.Vector3[] = [];

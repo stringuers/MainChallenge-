@@ -79,13 +79,13 @@ export default function Opening() {
           Vous revenez de 2046. Vous avez vu ce que l’humanité pourrait accomplir. Mais vos souvenirs s’effacent. Il reste des fragments de découvertes, d’histoires et de futurs possibles. À vous de reconstruire cette mémoire.
         </p>
         <div className="opening-actions">
-          <button type="button" className="btn-primary" onClick={() => enter('/chronologie/2006')}>
+          <button type="button" className="btn-primary" onClick={() => enter('/chronologie')}>
             Commencer le voyage
           </button>
-          <button type="button" className="btn-ghost" onClick={() => enter('/observatoire')}>
+          <button type="button" className="btn-ghost" onClick={() => enter('/chronologie')}>
             Explorer directement
           </button>
-          <button type="button" className="btn-ghost" onClick={() => enter('/observatoire', true)}>
+          <button type="button" className="btn-ghost" onClick={() => enter('/chronologie', true)}>
             Version accessible
           </button>
         </div>

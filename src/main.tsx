@@ -7,6 +7,7 @@ import './styles/base.css';
 import './styles/shell.css';
 import './styles/views.css';
 import './styles/exhibits.css';
+import './styles/timeline.css';
 import App from './App';
 
 createRoot(document.getElementById('root')!).render(

@@ -7,8 +7,8 @@ import { sound } from '../lib/sound';
 import { EvidenceTag } from './Evidence';
 
 const PRIMARY = [
+  { to: '/chronologie', label: 'Open Space', match: ['chronologie'] },
   { to: '/observatoire', label: 'Observatoire', match: ['observatoire'] },
-  { to: '/chronologie', label: 'Chronologie', match: ['chronologie'] },
   { to: '/mondes', label: 'Les six mondes', short: 'Mondes', match: ['mondes'] },
   { to: '/carnet', label: 'Carnet de mémoire', short: 'Carnet', match: ['carnet'] },
 ];
@@ -118,13 +118,15 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
   const first = parts[0] ?? '';
 
   // À chaque changement de vue : haut de page, focus sur le contenu, menu refermé.
+  // Dans la frise, changer de jalon n'est pas changer de vue : le focus reste sur la frise.
+  const viewKey = first === 'chronologie' ? first : `${first}/${parts[1] ?? ''}`;
   useEffect(() => {
     setMenu(false);
     setSearching(false);
-    if (first !== 'chronologie') window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
     mainRef.current?.focus({ preventScroll: true });
     sound.transition();
-  }, [first, parts[1]]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [viewKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     sound.setVolume(prefs.volume);
@@ -165,7 +167,7 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
 
       {!bare && (
         <header className="top">
-          <a className="mark" href={href('/observatoire')} aria-label="2046 — L’Atlas des possibles, retour à l’Observatoire">
+          <a className="mark" href={href('/chronologie')} aria-label="2046 — L’Atlas des possibles, retour à la frise du temps">
             <span className="mark-year">2046</span>
             <span className="mark-name">L’Atlas des possibles</span>
           </a>

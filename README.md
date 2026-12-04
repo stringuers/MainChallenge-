@@ -59,8 +59,25 @@ src/
   styles/        base (tokens), coque, vues, expositions
 ```
 
-Dépendances d'exécution : `react`, `react-dom`, `three`, et deux polices auto-hébergées. Pas de backend, pas de base de données,
+Dépendances d'exécution : `react`, `react-dom`, `three`, deux polices auto-hébergées, et pour le module hors ligne
+`@react-three/fiber`, `@react-three/drei`, `@react-three/postprocessing`, `postprocessing`, `gsap`. Pas de backend, pas de base de données,
 pas de compte, pas de traceur. La 3D (three.js) n'est téléchargée que sur l'Observatoire et la salle du télescope Webb.
+
+## Hors ligne : la traversée du tunnel
+
+Le site entier fonctionne sans réseau après une première visite en ligne :
+
+- `public/sw.js` (service worker de la plateforme) met en cache **tout** le site — le musée et le module —
+  d'après `dist/precache-manifest.json`, écrit au build par `vite.config.ts`. Adresses relatives : racine ou sous-dossier.
+- Le module **The Humanity Crossing** (`src/modules/humanity-crossing/`, défi Getlink / Eurotunnel, repris de
+  [Meleknagat/Tunnel_project](https://github.com/Meleknagat/Tunnel_project)) ne rend rien tant que la connexion est saine.
+  Quand elle tombe ou devient trop lente (sonde `ping.txt`, jamais mise en cache), la traversée prend tout l'écran :
+  carte, tunnel 3D, sept activités familiales, progression gardée dans le navigateur. Le musée passe en inerte derrière.
+- Connexion rétablie et stable : la traversée se retire, le musée revient exactement où il était.
+
+Tester : `npm run build && npm run preview`, ouvrir le site **en ligne** une première fois (le cache se prépare en
+quelques secondes), puis couper le réseau (mode avion, ou DevTools › Network › Offline) et recharger.
+Une toute première visite hors ligne ne peut rien afficher : rien n'a encore été téléchargé.
 
 ## Ajouter une exposition
 

@@ -1,0 +1,485 @@
+.hc .modal-backdrop.humanity-museum__backdrop {
+  z-index: 80;
+}
+
+.hc .humanity-museum {
+  width: min(72rem, 100%);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 0;
+  border-top: 7px solid var(--signal);
+  box-shadow: var(--plate-shadow);
+}
+
+.hc .humanity-museum__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--rule);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--signal) 8%, transparent), transparent 60%),
+    var(--sheet);
+}
+
+.hc .humanity-museum__tools {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.hc .humanity-museum__tools .segmented button {
+  justify-content: center;
+}
+
+.hc .humanity-museum__header .kicker {
+  margin: 0 0 .35rem;
+  color: var(--signal);
+  font: 700 .72rem var(--font-sign);
+  letter-spacing: .12em;
+}
+
+.hc .humanity-museum__header h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 4vw, 2.35rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hc .humanity-museum__thesis {
+  max-width: 60rem;
+  margin: 0;
+  padding: 1rem clamp(1rem, 3vw, 2rem);
+  color: var(--graphite);
+  font: 500 clamp(1.05rem, 2vw, 1.4rem)/1.35 var(--font-text);
+}
+
+.hc .humanity-museum__nav {
+  display: flex;
+  gap: .5rem;
+  padding: 0 clamp(1rem, 3vw, 2rem) .8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.hc .humanity-museum__nav .button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hc .humanity-museum__content {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.hc .humanity-map__heading {
+  max-width: 48rem;
+  margin-bottom: 1.2rem;
+}
+
+.hc .humanity-map__heading .kicker,
+.hc .humanity-legacy > .kicker {
+  margin: 0 0 .4rem;
+  color: var(--signal);
+  font: 700 .7rem var(--font-sign);
+  letter-spacing: .12em;
+}
+
+.hc .humanity-map__heading h2,
+.hc .humanity-legacy h2 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+
+.hc .humanity-map__heading > p:last-child,
+.hc .humanity-legacy__lead {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--graphite);
+  line-height: 1.5;
+}
+
+.hc .humanity-map__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(15rem, .65fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.hc .humanity-map__canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1000 / 600;
+  min-height: 20rem;
+  border: 1px solid var(--rule);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    color-mix(in srgb, var(--paper) 48%, var(--sheet));
+  background-size: 24px 24px;
+}
+
+.hc .humanity-map__canvas > svg,
+.hc .humanity-map__nodes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hc .humanity-map__canvas > svg {
+  overflow: visible;
+}
+
+.hc .humanity-map__canvas line {
+  stroke: var(--marl);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.hc .humanity-map__canvas line.is-active {
+  stroke: var(--signal);
+  stroke-dasharray: 10 12;
+  stroke-width: 3;
+  animation: humanity-link-flow 1.2s ease-out 1;
+}
+
+.hc .humanity-map__canvas circle {
+  fill: var(--signal);
+  stroke: var(--sheet);
+  stroke-width: 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.hc .humanity-map__node {
+  position: absolute;
+  left: var(--node-x);
+  top: var(--node-y);
+  display: grid;
+  place-items: center;
+  width: min(31%, 10rem);
+  min-height: 3.2rem;
+  padding: .5rem .65rem;
+  border: 1px solid var(--ink);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 20%, transparent);
+  font: 700 .78rem/1.15 var(--font-sign);
+  letter-spacing: .035em;
+  text-align: center;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%);
+  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.hc .humanity-map__node:hover {
+  transform: translate(-50%, calc(-50% - 2px));
+}
+
+.hc .humanity-map__node[aria-pressed="true"],
+.hc .humanity-map__node--center {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hc .humanity-map__node--center {
+  width: min(38%, 11rem);
+  min-height: 3.8rem;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--signal) 20%, transparent);
+}
+
+.hc .humanity-map__node:focus-visible,
+.hc .humanity-museum button:focus-visible,
+.hc .humanity-insight summary:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.hc .humanity-map__detail {
+  padding: 1rem;
+  border-left: 4px solid var(--signal);
+  background: color-mix(in srgb, var(--sheet) 88%, var(--paper));
+}
+
+.hc .humanity-map__eyebrow {
+  margin: 0 0 .45rem;
+  color: var(--graphite);
+  font: 600 .68rem var(--font-sign);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.hc .humanity-map__detail h3 {
+  margin: 0 0 .6rem;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.hc .humanity-map__detail p {
+  line-height: 1.5;
+}
+
+.hc .humanity-map__impact {
+  padding-top: .75rem;
+  border-top: 1px solid var(--rule);
+  color: var(--graphite);
+  font-style: italic;
+}
+
+.hc .humanity-map__next {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 1rem 0 0 auto;
+}
+
+.hc .humanity-legacy__lead {
+  margin-bottom: 1rem;
+}
+
+.hc .humanity-legacy__stats {
+  margin: 1rem 0 .5rem;
+}
+
+.hc .humanity-legacy__stats div {
+  min-width: 0;
+  border-color: var(--rule);
+}
+
+.hc .humanity-legacy__stats strong {
+  color: var(--ink);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+
+.hc .humanity-legacy__quiz {
+  margin: .5rem 0 1.5rem;
+  color: var(--graphite);
+  font: 500 .85rem var(--font-data);
+}
+
+.hc .humanity-legacy__discoveries {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.hc .humanity-legacy__discoveries h3 {
+  margin: 0 0 .5rem;
+  font: 700 .85rem var(--font-sign);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.hc .humanity-legacy__discoveries ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hc .humanity-legacy__discoveries li {
+  padding: .35rem .55rem;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--sheet) 88%, var(--paper));
+  font-size: .85rem;
+}
+
+.hc .humanity-legacy__quote {
+  margin: 1.5rem 0;
+  padding: .9rem 1rem;
+  border-left: 4px solid var(--signal);
+  color: var(--ink);
+  font: 500 clamp(1rem, 2vw, 1.25rem)/1.5 var(--font-text);
+}
+
+.hc .humanity-legacy__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+.hc .humanity-legacy__actions .button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.hc .humanity-legacy__confirmation {
+  min-height: 1.4em;
+  margin: .6rem 0 0;
+  color: var(--exit);
+  font-weight: 600;
+}
+
+.hc .humanity-insight {
+  clear: both;
+  margin: 1rem 0;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--sheet) 90%, var(--paper));
+}
+
+.hc .humanity-insight > summary {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem;
+  color: var(--ink);
+  cursor: pointer;
+  font: 700 .8rem var(--font-sign);
+  letter-spacing: .05em;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+.hc .humanity-insight > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hc .humanity-insight > summary::after {
+  content: "+";
+  color: var(--signal);
+  font: 700 1rem var(--font-data);
+}
+
+.hc .humanity-insight[open] > summary::after {
+  content: "−";
+}
+
+.hc .humanity-insight__body {
+  padding: .85rem;
+  border-top: 1px solid var(--rule);
+}
+
+.hc .humanity-insight__heading {
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  margin-bottom: .65rem;
+}
+
+.hc .humanity-insight__figure {
+  flex: none;
+  color: var(--signal);
+  font: 500 .7rem var(--font-data);
+}
+
+.hc .humanity-insight__heading h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.hc .humanity-insight__drawing {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  margin: .4rem 0 .8rem;
+  border-block: 1px solid var(--rule);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.hc .humanity-insight__drawing path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.hc .humanity-insight__drawing path:nth-child(2) {
+  stroke: var(--signal);
+  stroke-width: 3;
+}
+
+.hc .humanity-insight__drawing circle {
+  fill: var(--marl);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.hc .humanity-insight__points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+}
+
+.hc .humanity-insight__point {
+  padding: .65rem;
+  border-left: 2px solid var(--rule);
+}
+
+.hc .humanity-insight__point--question {
+  border-left-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 7%, transparent);
+}
+
+.hc .humanity-insight__point h4 {
+  margin: 0 0 .25rem;
+  color: var(--graphite);
+  font: 700 .65rem var(--font-sign);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.hc .humanity-insight__point p {
+  margin: 0;
+  font-size: .84rem;
+  line-height: 1.45;
+}
+
+@keyframes humanity-link-flow {
+  from { stroke-dashoffset: 44; }
+  to { stroke-dashoffset: 0; }
+}
+
+@media (max-width: 720px) {
+  .hc .humanity-map__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hc .humanity-map__canvas {
+    min-height: 19rem;
+    aspect-ratio: 1 / 1;
+  }
+
+  .hc .humanity-map__node {
+    width: min(32%, 9.5rem);
+    min-height: 3rem;
+    padding: .4rem;
+    font-size: .7rem;
+  }
+
+  .hc .humanity-map__node--center {
+    width: min(38%, 10.5rem);
+  }
+
+  .hc .humanity-insight__points {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .hc .humanity-museum__header {
+    padding: .8rem;
+  }
+
+  .hc .humanity-museum__content {
+    padding: .8rem;
+  }
+
+  .hc .humanity-map__canvas {
+    min-height: 17rem;
+  }
+}

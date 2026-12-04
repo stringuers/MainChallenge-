@@ -1,0 +1,20 @@
+/* Conteneur de la traversée : invisible tant que le module ne rend rien (connexion saine),
+   plein écran au-dessus du musée quand la connexion tombe. */
+.traversee {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #ece8de;
+}
+.traversee:empty {
+  display: none;
+}
+.traversee > .hc {
+  min-height: 100%;
+}
+html.traversee-active,
+html.traversee-active body {
+  overflow: hidden;
+}

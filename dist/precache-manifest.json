@@ -1,0 +1,300 @@
+{
+  "version": "2dbca8a18748",
+  "files": [
+    {
+      "url": "./",
+      "bytes": 0,
+      "group": "app"
+    },
+    {
+      "url": "assets/barlow-condensed-latin-600-normal-DepVgxBB.woff2",
+      "bytes": 22308,
+      "group": "app"
+    },
+    {
+      "url": "assets/barlow-condensed-latin-700-normal-v1xN8_Wq.woff2",
+      "bytes": 22444,
+      "group": "app"
+    },
+    {
+      "url": "assets/barlow-latin-400-normal-qiz4-Cze.woff2",
+      "bytes": 22196,
+      "group": "app"
+    },
+    {
+      "url": "assets/barlow-latin-500-normal-BPAOfeC8.woff2",
+      "bytes": 22008,
+      "group": "app"
+    },
+    {
+      "url": "assets/barlow-latin-600-normal-DILqtrty.woff2",
+      "bytes": 22772,
+      "group": "app"
+    },
+    {
+      "url": "assets/channel-crossing/cabinet.glb",
+      "bytes": 8700,
+      "group": "models"
+    },
+    {
+      "url": "assets/channel-crossing/catenary-support.glb",
+      "bytes": 9952,
+      "group": "models"
+    },
+    {
+      "url": "assets/channel-crossing/cross-passage.glb",
+      "bytes": 9424,
+      "group": "models"
+    },
+    {
+      "url": "assets/channel-crossing/crossover-arch.glb",
+      "bytes": 11780,
+      "group": "models"
+    },
+    {
+      "url": "assets/channel-crossing/lining-ring.glb",
+      "bytes": 21520,
+      "group": "models"
+    },
+    {
+      "url": "assets/channel-crossing/luminaire.glb",
+      "bytes": 4868,
+      "group": "models"
+    },
+    {
+      "url": "assets/channel-crossing/pk-marker.glb",
+      "bytes": 3336,
+      "group": "models"
+    },
+    {
+      "url": "assets/channel-crossing/portal-gantry.glb",
+      "bytes": 13832,
+      "group": "models"
+    },
+    {
+      "url": "assets/channel-crossing/track-module.glb",
+      "bytes": 12428,
+      "group": "models"
+    },
+    {
+      "url": "assets/Exhibit-wDdYpyIO.js",
+      "bytes": 6171,
+      "group": "app"
+    },
+    {
+      "url": "assets/FamilyCenter-DFwBKzBO.css",
+      "bytes": 21625,
+      "group": "games"
+    },
+    {
+      "url": "assets/FamilyCenter-jZGsTWvm.js",
+      "bytes": 108624,
+      "group": "games"
+    },
+    {
+      "url": "assets/Finale-C43gAaAJ.js",
+      "bytes": 3900,
+      "group": "app"
+    },
+    {
+      "url": "assets/Graph-Bz1rHTBG.js",
+      "bytes": 4573,
+      "group": "app"
+    },
+    {
+      "url": "assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+      "bytes": 14708,
+      "group": "app"
+    },
+    {
+      "url": "assets/ibm-plex-mono-latin-500-normal-DSY6xOcd.woff2",
+      "bytes": 14888,
+      "group": "app"
+    },
+    {
+      "url": "assets/index-D9s4eTPj.css",
+      "bytes": 95271,
+      "group": "app"
+    },
+    {
+      "url": "assets/index-DnIqiFNb.js",
+      "bytes": 302001,
+      "group": "app"
+    },
+    {
+      "url": "assets/interactives-BYr6Y9zc.js",
+      "bytes": 46045,
+      "group": "app"
+    },
+    {
+      "url": "assets/Journal-4kP__tQ9.js",
+      "bytes": 6448,
+      "group": "app"
+    },
+    {
+      "url": "assets/jwstModel-CbpmTWbm.js",
+      "bytes": 3411,
+      "group": "app"
+    },
+    {
+      "url": "assets/JwstScene-DTOGpxR8.js",
+      "bytes": 1948,
+      "group": "app"
+    },
+    {
+      "url": "assets/Lab-D0-u6VTb.js",
+      "bytes": 5230,
+      "group": "app"
+    },
+    {
+      "url": "assets/MapIntro3D-B6ygOnMT.js",
+      "bytes": 4140,
+      "group": "scene3d"
+    },
+    {
+      "url": "assets/Motif-DADfv3q4.js",
+      "bytes": 2750,
+      "group": "app"
+    },
+    {
+      "url": "assets/motifs-CPoVfE7p.js",
+      "bytes": 11410,
+      "group": "app"
+    },
+    {
+      "url": "assets/mount-BRDcMp84.js",
+      "bytes": 161239,
+      "group": "app"
+    },
+    {
+      "url": "assets/mount-DTPaYCKT.css",
+      "bytes": 81307,
+      "group": "app"
+    },
+    {
+      "url": "assets/newsreader-latin-ext-opsz-italic-CSPGnFdO.woff2",
+      "bytes": 95540,
+      "group": "app"
+    },
+    {
+      "url": "assets/newsreader-latin-ext-opsz-normal-BQn1nviT.woff2",
+      "bytes": 86608,
+      "group": "app"
+    },
+    {
+      "url": "assets/newsreader-latin-opsz-italic-kJKFiXvB.woff2",
+      "bytes": 146872,
+      "group": "app"
+    },
+    {
+      "url": "assets/newsreader-latin-opsz-normal-s-izfB6B.woff2",
+      "bytes": 132000,
+      "group": "app"
+    },
+    {
+      "url": "assets/newsreader-vietnamese-opsz-italic-DTr-ymY4.woff2",
+      "bytes": 27904,
+      "group": "app"
+    },
+    {
+      "url": "assets/newsreader-vietnamese-opsz-normal-BjhtXyW2.woff2",
+      "bytes": 27248,
+      "group": "app"
+    },
+    {
+      "url": "assets/Observatory-0OcM8Vf1.js",
+      "bytes": 4285,
+      "group": "app"
+    },
+    {
+      "url": "assets/ObservatoryScene-DCI6lnNL.js",
+      "bytes": 7614,
+      "group": "app"
+    },
+    {
+      "url": "assets/OrbitControls-fWEj44zj.js",
+      "bytes": 15632,
+      "group": "app"
+    },
+    {
+      "url": "assets/Pages-DagGwOeY.js",
+      "bytes": 10576,
+      "group": "app"
+    },
+    {
+      "url": "assets/react-three-fiber.esm-u9jZYjE8.js",
+      "bytes": 176665,
+      "group": "app"
+    },
+    {
+      "url": "assets/shaders-WJI6X1rM.js",
+      "bytes": 999,
+      "group": "app"
+    },
+    {
+      "url": "assets/space-grotesk-latin-ext-wght-normal-D9tNdqV9.woff2",
+      "bytes": 18940,
+      "group": "app"
+    },
+    {
+      "url": "assets/space-grotesk-latin-wght-normal-BhU9QXUp.woff2",
+      "bytes": 22288,
+      "group": "app"
+    },
+    {
+      "url": "assets/space-grotesk-vietnamese-wght-normal-D0rl6rjA.woff2",
+      "bytes": 6712,
+      "group": "app"
+    },
+    {
+      "url": "assets/SpecimenViewer3D-D4uzDaYA.js",
+      "bytes": 6701,
+      "group": "scene3d"
+    },
+    {
+      "url": "assets/three.module-BkAJAjCA.js",
+      "bytes": 743132,
+      "group": "scene3d"
+    },
+    {
+      "url": "assets/Timeline-DiMXBC7M.js",
+      "bytes": 31029,
+      "group": "app"
+    },
+    {
+      "url": "assets/timeline-p9Z-Y7zV.js",
+      "bytes": 13570,
+      "group": "app"
+    },
+    {
+      "url": "assets/TimelineScene-CsJg6sbm.js",
+      "bytes": 16748,
+      "group": "app"
+    },
+    {
+      "url": "assets/TreasureHunt3D-BIHg5aqN.js",
+      "bytes": 13547,
+      "group": "scene3d"
+    },
+    {
+      "url": "assets/TunnelScene-C1meazYv.js",
+      "bytes": 223046,
+      "group": "scene3d"
+    },
+    {
+      "url": "assets/Worlds-B67HtsO1.js",
+      "bytes": 6221,
+      "group": "app"
+    },
+    {
+      "url": "favicon.svg",
+      "bytes": 349,
+      "group": "icons"
+    },
+    {
+      "url": "index.html",
+      "bytes": 987,
+      "group": "app"
+    }
+  ]
+}

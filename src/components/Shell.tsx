@@ -139,6 +139,8 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // la traversée hors ligne occupe l'écran : les raccourcis du musée se taisent
+      if (document.documentElement.classList.contains('traversee-active')) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
       if (e.key === '/' && !e.ctrlKey && !e.metaKey) {

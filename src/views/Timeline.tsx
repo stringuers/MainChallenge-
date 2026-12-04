@@ -162,6 +162,7 @@ export default function Timeline({ year, id }: { year?: number; id?: string }) {
   useEffect(() => {
     const onKey = (ev: KeyboardEvent) => {
       if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      if (document.documentElement.classList.contains('traversee-active')) return;
       const t = ev.target as HTMLElement;
       if (!(t === document.body || t.id === 'contenu' || t.closest('.tl'))) return;
       if (t.closest('input, textarea, select, [contenteditable="true"], dialog')) return;

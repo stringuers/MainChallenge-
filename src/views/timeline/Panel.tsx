@@ -37,6 +37,7 @@ function Foot({ discovered }: { discovered: Record<string, number> }) {
         Carnet <span className="tl-count">{n}/{EXHIBITS.length}</span>
       </a>
       <a href={href('/2046')}>Finale 2046</a>
+      <a href="./conservateur/">Le Conservateur ↗</a>
     </nav>
   );
 }

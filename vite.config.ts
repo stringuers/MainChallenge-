@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -49,9 +50,64 @@ function precacheManifest(): Plugin {
   };
 }
 
+/**
+ * DocAgent — « Le Conservateur » (services/docagent, github.com/tweylib/DocAgent).
+ * Ses pages (HTML, CSS, JS sans framework) sont publiées telles quelles sous /conservateur/ ; seules leurs
+ * adresses absolues sont réécrites. Chaque réécriture est vérifiée : si le code d'origine change et qu'une
+ * adresse n'est plus trouvée, le build échoue au lieu de publier une page cassée.
+ * L'API reste sur /api/* (fonction Vercel api/index.py).
+ */
+function conservateurPages(): Plugin {
+  const ui = fileURLToPath(new URL('./services/docagent/ui', import.meta.url));
+  const pages: Record<string, { to: string; rules: [string, string, number][] }> = {
+    'museum.html': {
+      to: 'conservateur/index.html',
+      rules: [
+        ['/static/', '/conservateur/', 8],
+        ['</title>', '</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">', 1],
+        ['href="/review"', 'href="/conservateur/atelier.html"', 1],
+        ['href="/"', 'href="/conservateur/"', 2],
+        // retour vers l'Atlas des possibles, le musée qui héberge le Conservateur
+        ['<a class="expert-link"', '<a href="/#/chronologie">← L’Atlas 2046</a><a class="expert-link"', 1],
+      ],
+    },
+    'index.html': {
+      to: 'conservateur/atelier.html',
+      rules: [
+        ['/static/', '/conservateur/', 3],
+        ['</title>', '</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">', 1],
+        ['href="/"', 'href="/conservateur/"', 2],
+      ],
+    },
+    'museum.js': { to: 'conservateur/museum.js', rules: [["location.assign('/review#'", "location.assign('/conservateur/atelier.html#'", 1]] },
+    'app.js': { to: 'conservateur/app.js', rules: [["location.assign('/#explorer')", "location.assign('/conservateur/#explorer')", 1]] },
+  };
+  return {
+    name: 'docagent-conservateur-pages',
+    apply: 'build',
+    generateBundle() {
+      for (const name of readdirSync(ui)) {
+        if (!/\.(html|css|js)$/.test(name)) continue;
+        let source = readFileSync(join(ui, name), 'utf8');
+        const page = pages[name];
+        for (const [from, to, expected] of page?.rules ?? []) {
+          const found = source.split(from).length - 1;
+          if (found !== expected) this.error(`DocAgent ${name} : « ${from} » trouvé ${found} fois au lieu de ${expected}. Mettre à jour vite.config.ts.`);
+          source = source.split(from).join(to);
+        }
+        this.emitFile({ type: 'asset', fileName: page?.to ?? `conservateur/${name}`, source });
+      }
+    },
+  };
+}
+
 // base relative : le dossier dist/ fonctionne à la racine d'un domaine comme dans un sous-dossier.
+// En local, /api est relayé vers l'API DocAgent (uvicorn api.index:app --port 8000) ; sur Vercel, vercel.json s'en charge.
+const api = { '/api': 'http://127.0.0.1:8000' };
 export default defineConfig({
   base: './',
-  plugins: [react(), precacheManifest()],
+  plugins: [react(), conservateurPages(), precacheManifest()],
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
+  server: { proxy: api },
+  preview: { proxy: api },
 });

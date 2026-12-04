@@ -3,3 +3,10 @@ node_modules
 .DS_Store
 atlas-2046.zip
 .npm-cache
+# DocAgent (Python)
+__pycache__/
+*.pyc
+.venv/
+services/docagent/data/
+services/docagent/.env
+.vercel

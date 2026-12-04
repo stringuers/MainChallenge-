@@ -79,6 +79,32 @@ Tester : `npm run build && npm run preview`, ouvrir le site **en ligne** une pre
 quelques secondes), puis couper le réseau (mode avion, ou DevTools › Network › Offline) et recharger.
 Une toute première visite hors ligne ne peut rien afficher : rien n'a encore été téléchargé.
 
+## Le Conservateur (DocAgent)
+
+[DocAgent](https://github.com/tweylib/DocAgent) — « Le Conservateur d'Open Space » : guide conversationnel sourcé (RAG sur
+les 75 exploits 2006–2046, recherche web), « parler 2046 », projection de métier depuis un CV, atelier de relecture.
+
+| Où | Quoi |
+| --- | --- |
+| `/conservateur/` | ses pages (HTML/CSS/JS d'origine, adresses réécrites et vérifiées au build par `vite.config.ts`) |
+| `/conservateur/atelier.html` | l'atelier documentaire |
+| `/api/*` | son API FastAPI, fonction Python Vercel `api/index.py` (dépendances : `api/requirements.txt`) |
+| `services/docagent/` | son code, repris tel quel (voir `services/docagent/PROVENANCE.md`) |
+
+**Activer l'IA sur Vercel** — *Settings › Environment Variables*, puis redéployer :
+`LLM_PROVIDER=groq`, `LLM_MODEL=openai/gpt-oss-120b`, `LLM_API_KEY=<clé Groq>`, `TAVILY_API_KEY=<clé Tavily>` (web).
+Sans ces variables, le Conservateur tourne en **mode démo** : collection, cylindre, quiz et atelier d'exemple fonctionnent,
+les réponses IA affichent « IA non connectée ». Les clés ne quittent jamais le serveur ; `/api/health` dit si elles sont configurées.
+
+En local : `uv venv -p 3.12 .venv && uv pip install -r api/requirements.txt uvicorn`, puis
+`.venv/bin/uvicorn api.index:app --port 8000` et `npm run build && npm run preview` (`/api` est relayé vers le port 8000).
+Tests de DocAgent : `cd services/docagent && ../../.venv/bin/python -m pytest -q` (avec `pytest`).
+
+Garde-fous du déploiement public (`api/index.py`) : 10 demandes IA par minute et 60 par heure et par visiteur, plafond par
+instance, liste de toutes les fiches visiteurs fermée. Limites connues : ces compteurs sont propres à chaque instance
+(compléter par une règle *Firewall* Vercel et un plafond de dépense chez Groq/Tavily) ; SQLite vit dans `/tmp`, donc
+l'atelier de relecture peut perdre une analyse si Vercel change d'instance ; 60 s par requête ; envois de fichiers ≤ 4,5 Mo.
+
 ## Ajouter une exposition
 
 1. Ajouter une entrée dans `src/data/catalogue.ts` (histoire) ou `src/data/futures.ts` (possible) en respectant le type `Exhibit`.

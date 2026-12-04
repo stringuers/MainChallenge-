@@ -204,6 +204,8 @@ export function Shell({ children, bare = false }: { children: ReactNode; bare?: 
                     {s.label}
                   </a>
                 ))}
+                {/* DocAgent : pages statiques sous /conservateur/, API Python sur /api (voir vercel.json) */}
+                <a href="./conservateur/">Le Conservateur · DocAgent ↗</a>
               </nav>
               <div className="menu-sound">
                 <label>

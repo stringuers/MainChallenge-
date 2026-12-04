@@ -1,4 +1,4 @@
-// build 2dbca8a18748
+// build 84cc1caf4260
 /* 2046 — L'Atlas des possibles · service worker de la plateforme.
  *
  * Adapté du service worker de « The Humanity Crossing » (github.com/Meleknagat/Tunnel_project) :
@@ -7,7 +7,8 @@
  * - navigation : réseau d'abord (délai court) pour recevoir les mises à jour, sinon la page en cache ;
  *   le musée route sur #/…, donc toute navigation est servie par la même index.html ;
  * - fichiers : cache d'abord ;
- * - ping.txt n'est jamais mis en cache : la page s'en sert pour mesurer la vraie connexion. */
+ * - ping.txt n'est jamais mis en cache : la page s'en sert pour mesurer la vraie connexion ;
+ * - /api/* (le Conservateur, DocAgent) passe toujours par le réseau. */
 
 const CACHE_PREFIX = "crossing-";
 const META_CACHE = "crossing-meta";
@@ -15,6 +16,7 @@ const SCOPE = self.registration.scope;
 const at = (path) => new URL(path, SCOPE).href;
 const MANIFEST_URL = at("precache-manifest.json");
 const PING_PATH = new URL(at("ping.txt")).pathname;
+const API_PATH = new URL(at("api/")).pathname;
 
 async function currentCacheName() {
   const meta = await caches.open(META_CACHE);
@@ -78,6 +80,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname === PING_PATH) return; // toujours le vrai réseau
+  // API du Conservateur (DocAgent) : réponses dynamiques, jamais mises en cache ni servies périmées.
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith(API_PATH)) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

@@ -1,5 +1,5 @@
 {
-  "version": "2dbca8a18748",
+  "version": "84cc1caf4260",
   "files": [
     {
       "url": "./",
@@ -77,9 +77,14 @@
       "group": "models"
     },
     {
-      "url": "assets/Exhibit-wDdYpyIO.js",
+      "url": "assets/Exhibit-DiufIjQo.js",
       "bytes": 6171,
       "group": "app"
+    },
+    {
+      "url": "assets/FamilyCenter-CVwKxhKv.js",
+      "bytes": 108624,
+      "group": "games"
     },
     {
       "url": "assets/FamilyCenter-DFwBKzBO.css",
@@ -87,17 +92,12 @@
       "group": "games"
     },
     {
-      "url": "assets/FamilyCenter-jZGsTWvm.js",
-      "bytes": 108624,
-      "group": "games"
-    },
-    {
-      "url": "assets/Finale-C43gAaAJ.js",
+      "url": "assets/Finale-BLlXPLSq.js",
       "bytes": 3900,
       "group": "app"
     },
     {
-      "url": "assets/Graph-Bz1rHTBG.js",
+      "url": "assets/Graph-DyTRJ23Q.js",
       "bytes": 4573,
       "group": "app"
     },
@@ -117,52 +117,52 @@
       "group": "app"
     },
     {
-      "url": "assets/index-DnIqiFNb.js",
-      "bytes": 302001,
+      "url": "assets/index-TY3N2Qic.js",
+      "bytes": 302087,
       "group": "app"
     },
     {
-      "url": "assets/interactives-BYr6Y9zc.js",
+      "url": "assets/interactives-BLow0IEC.js",
       "bytes": 46045,
       "group": "app"
     },
     {
-      "url": "assets/Journal-4kP__tQ9.js",
+      "url": "assets/Journal-xrjC6SjH.js",
       "bytes": 6448,
       "group": "app"
     },
     {
-      "url": "assets/jwstModel-CbpmTWbm.js",
+      "url": "assets/jwstModel-BiN5-ARO.js",
       "bytes": 3411,
       "group": "app"
     },
     {
-      "url": "assets/JwstScene-DTOGpxR8.js",
+      "url": "assets/JwstScene-CYQGSFWx.js",
       "bytes": 1948,
       "group": "app"
     },
     {
-      "url": "assets/Lab-D0-u6VTb.js",
+      "url": "assets/Lab-BW8eUlN0.js",
       "bytes": 5230,
       "group": "app"
     },
     {
-      "url": "assets/MapIntro3D-B6ygOnMT.js",
+      "url": "assets/MapIntro3D-ChbB9c2f.js",
       "bytes": 4140,
       "group": "scene3d"
     },
     {
-      "url": "assets/Motif-DADfv3q4.js",
+      "url": "assets/Motif-BdzTBhwC.js",
       "bytes": 2750,
       "group": "app"
     },
     {
-      "url": "assets/motifs-CPoVfE7p.js",
+      "url": "assets/motifs-BLliOrUY.js",
       "bytes": 11410,
       "group": "app"
     },
     {
-      "url": "assets/mount-BRDcMp84.js",
+      "url": "assets/mount-DhMX5Zkn.js",
       "bytes": 161239,
       "group": "app"
     },
@@ -202,32 +202,32 @@
       "group": "app"
     },
     {
-      "url": "assets/Observatory-0OcM8Vf1.js",
+      "url": "assets/Observatory-X2oI4uLi.js",
       "bytes": 4285,
       "group": "app"
     },
     {
-      "url": "assets/ObservatoryScene-DCI6lnNL.js",
+      "url": "assets/ObservatoryScene-CwKPaUpy.js",
       "bytes": 7614,
       "group": "app"
     },
     {
-      "url": "assets/OrbitControls-fWEj44zj.js",
+      "url": "assets/OrbitControls-D66-9XQG.js",
       "bytes": 15632,
       "group": "app"
     },
     {
-      "url": "assets/Pages-DagGwOeY.js",
+      "url": "assets/Pages-BMhvX8ns.js",
       "bytes": 10576,
       "group": "app"
     },
     {
-      "url": "assets/react-three-fiber.esm-u9jZYjE8.js",
+      "url": "assets/react-three-fiber.esm-CwPnowEX.js",
       "bytes": 176665,
       "group": "app"
     },
     {
-      "url": "assets/shaders-WJI6X1rM.js",
+      "url": "assets/shaders-CKnBACxa.js",
       "bytes": 999,
       "group": "app"
     },
@@ -247,43 +247,103 @@
       "group": "app"
     },
     {
-      "url": "assets/SpecimenViewer3D-D4uzDaYA.js",
+      "url": "assets/SpecimenViewer3D-BEvxBPLW.js",
       "bytes": 6701,
       "group": "scene3d"
     },
     {
-      "url": "assets/three.module-BkAJAjCA.js",
+      "url": "assets/three.module-aNlPZBMX.js",
       "bytes": 743132,
       "group": "scene3d"
     },
     {
-      "url": "assets/Timeline-DiMXBC7M.js",
-      "bytes": 31029,
+      "url": "assets/Timeline-4YFzP_1b.js",
+      "bytes": 31100,
       "group": "app"
     },
     {
-      "url": "assets/timeline-p9Z-Y7zV.js",
+      "url": "assets/timeline-DNEK7erY.js",
       "bytes": 13570,
       "group": "app"
     },
     {
-      "url": "assets/TimelineScene-CsJg6sbm.js",
+      "url": "assets/TimelineScene-BsPEJEMg.js",
       "bytes": 16748,
       "group": "app"
     },
     {
-      "url": "assets/TreasureHunt3D-BIHg5aqN.js",
+      "url": "assets/TreasureHunt3D-CRIhfx6H.js",
       "bytes": 13547,
       "group": "scene3d"
     },
     {
-      "url": "assets/TunnelScene-C1meazYv.js",
+      "url": "assets/TunnelScene-BIcmZLyz.js",
       "bytes": 223046,
       "group": "scene3d"
     },
     {
-      "url": "assets/Worlds-B67HtsO1.js",
+      "url": "assets/Worlds-j4MxLipv.js",
       "bytes": 6221,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/app.js",
+      "bytes": 12930,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/archive-cylinder.css",
+      "bytes": 6044,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/archive-cylinder.js",
+      "bytes": 7148,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/atelier.html",
+      "bytes": 7436,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/charter.css",
+      "bytes": 24102,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/conservateur.css",
+      "bytes": 5915,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/index.html",
+      "bytes": 15642,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/museum.css",
+      "bytes": 18948,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/museum.js",
+      "bytes": 18784,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/roles.css",
+      "bytes": 6982,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/roles.js",
+      "bytes": 9229,
+      "group": "app"
+    },
+    {
+      "url": "conservateur/style.css",
+      "bytes": 10338,
       "group": "app"
     },
     {

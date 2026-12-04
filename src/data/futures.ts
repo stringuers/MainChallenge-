@@ -1,0 +1,316 @@
+import type { Exhibit } from './types';
+
+const ORIGINAL = 'Composition générative originale. Elle illustre des hypothèses, pas une prévision.';
+
+/**
+ * FUTURS POSSIBLES — 2027 → 2046.
+ * Aucune de ces entrées n'est un fait. Chacune part d'une base documentée
+ * (engagement, projection publiée, recherche réelle) puis énonce ses hypothèses.
+ * Ne jamais y ajouter de probabilité chiffrée.
+ */
+export const FUTURES: Exhibit[] = [
+  {
+    id: 'f-renouvelables',
+    title: 'Tripler les renouvelables',
+    short: 'Renouvelables ×3',
+    year: 2030,
+    dateLabel: 'Horizon 2030',
+    world: 'transformation',
+    evidence: 'plausible',
+    archetype: 'futur',
+    hook: 'Un objectif adopté par les États en 2023. Sa réalisation, elle, n’est pas écrite.',
+    challenge: 'Remplacer assez vite les énergies fossiles pour tenir les objectifs climatiques, tout en fournissant de l’électricité à celles et ceux qui en manquent.',
+    discovery:
+      'Base documentée : fin 2023, la décision du premier bilan mondial de l’Accord de Paris appelle à tripler la capacité mondiale d’énergies renouvelables et à doubler le rythme d’amélioration de l’efficacité énergétique d’ici 2030.',
+    impact: 'Si l’objectif était tenu, une grande partie de la nouvelle demande d’électricité serait couverte sans émissions supplémentaires.',
+    contributors: 'États, collectivités, gestionnaires de réseaux, industriels, institutions financières, citoyennes et citoyens.',
+    limits: 'Un appel n’est pas une obligation. Rien ne garantit que le rythme d’installation, les réseaux et les financements suivront, en particulier hors des pays les plus riches.',
+    next: 'Au-delà de 2030 : stocker, transporter et partager cette électricité.',
+    assumptions: [
+      'Les coûts du solaire, de l’éolien et des batteries continuent de baisser ou se stabilisent.',
+      'Les réseaux électriques sont renforcés assez vite pour raccorder les nouvelles installations.',
+      'Le financement devient abordable dans les pays en développement.',
+      'Les politiques publiques restent stables sur la décennie.',
+    ],
+    obstacles: ['Délais d’autorisation et de raccordement', 'Coût du capital', 'Chaînes d’approvisionnement concentrées', 'Acceptation locale'],
+    levers: ['energie', 'cooperation', 'acces'],
+    sources: [
+      {
+        label: 'CCNUCC, « COP 28: What Was Achieved and What Happens Next? »',
+        detail: 'Synthèse officielle de la décision du premier bilan mondial (2023).',
+        url: 'https://unfccc.int/cop28/5-key-takeaways',
+      },
+      {
+        label: 'IRENA, Renewable Power Generation Costs in 2023 (2024)',
+        detail: 'Évolution des coûts sur laquelle s’appuie l’hypothèse économique.',
+        url: 'https://www.irena.org/Publications/2024/Sep/Renewable-Power-Generation-Costs-in-2023',
+      },
+    ],
+    interactive: 'future',
+    asset: ORIGINAL,
+  },
+  {
+    id: 'f-30x30',
+    title: 'Protéger 30 % de la planète',
+    short: 'Objectif 30 × 30',
+    year: 2030,
+    dateLabel: 'Horizon 2030',
+    world: 'planete',
+    evidence: 'plausible',
+    archetype: 'futur',
+    hook: 'Trente pour cent des terres et des mers conservés d’ici 2030 : une cible adoptée, à concrétiser.',
+    challenge: 'Enrayer l’érosion de la biodiversité sans exclure les populations qui vivent de ces milieux et les protègent souvent depuis longtemps.',
+    discovery:
+      'Base documentée : en décembre 2022, le Cadre mondial de la biodiversité de Kunming-Montréal fixe, dans sa cible 3, la conservation d’au moins 30 % des zones terrestres, des eaux intérieures et des zones marines et côtières d’ici 2030.',
+    impact: 'Des écosystèmes plus vastes et mieux reliés résistent mieux aux chocs climatiques et continuent de rendre leurs services : eau, pollinisation, pêche.',
+    contributors: 'États, peuples autochtones et communautés locales, scientifiques, gestionnaires d’aires protégées.',
+    limits: 'Protéger sur le papier ne suffit pas : tout dépend de la qualité de la gestion, du financement et du respect des droits des communautés.',
+    next: 'Restaurer les milieux dégradés, pas seulement préserver ceux qui restent.',
+    assumptions: [
+      'Les aires protégées sont réellement gérées et surveillées, pas seulement déclarées.',
+      'Les droits et savoirs des peuples autochtones et des communautés locales sont respectés.',
+      'Les financements promis sont versés.',
+    ],
+    obstacles: ['Pressions agricoles et minières', 'Financement insuffisant', 'Aires protégées « de papier »', 'Gouvernance de la haute mer'],
+    levers: ['nature', 'cooperation', 'education'],
+    sources: [
+      {
+        label: 'Convention sur la diversité biologique, Cadre mondial de Kunming-Montréal, cible 3',
+        detail: 'Texte officiel de la cible « 30 × 30 ».',
+        url: 'https://www.cbd.int/gbf/targets/3',
+      },
+    ],
+    interactive: 'future',
+    asset: ORIGINAL,
+  },
+  {
+    id: 'f-therapies',
+    title: 'Des thérapies géniques à la portée de tous ?',
+    short: 'Thérapies géniques',
+    year: 2033,
+    dateLabel: 'Années 2030',
+    world: 'vivant',
+    evidence: 'recherche',
+    archetype: 'futur',
+    hook: 'La première thérapie CRISPR existe. La rendre accessible est un autre défi.',
+    challenge: 'Les premiers traitements par édition du génome sont complexes et extrêmement coûteux, alors que la drépanocytose touche surtout des populations éloignées des centres spécialisés.',
+    discovery:
+      'Base documentée : en 2023, une thérapie fondée sur CRISPR est autorisée au Royaume-Uni puis aux États-Unis. Elle impose de prélever, modifier puis réinjecter les cellules souches du patient.',
+    impact: 'Si des méthodes plus simples aboutissaient, des maladies génétiques graves pourraient être traitées en une fois, y compris loin des grands hôpitaux.',
+    contributors: 'Équipes de recherche clinique, associations de patients, agences du médicament, fabricants.',
+    limits: 'On ne sait pas si des traitements administrés directement dans le corps seront assez sûrs, ni si leur prix baissera. L’équité d’accès n’a rien d’automatique.',
+    next: 'Suivre sur de longues années les personnes déjà traitées.',
+    assumptions: [
+      'Des méthodes d’édition directement dans le corps se révèlent sûres à long terme.',
+      'Les coûts de fabrication baissent fortement.',
+      'Les systèmes de santé des pays les plus touchés peuvent les proposer.',
+    ],
+    obstacles: ['Sécurité à long terme', 'Prix des traitements', 'Infrastructures de soin', 'Encadrement éthique'],
+    levers: ['recherche', 'acces', 'cooperation'],
+    sources: [
+      {
+        label: 'MHRA (Royaume-Uni), communiqué du 16 novembre 2023',
+        detail: 'Autorisation de la première thérapie fondée sur CRISPR.',
+        url: 'https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia',
+      },
+    ],
+    interactive: 'future',
+    asset: ORIGINAL,
+  },
+  {
+    id: 'f-ia-science',
+    title: 'L’IA, partenaire de laboratoire',
+    short: 'IA et découverte',
+    year: 2036,
+    dateLabel: 'Années 2030',
+    world: 'intelligence',
+    evidence: 'plausible',
+    archetype: 'futur',
+    hook: 'Après les protéines, d’autres problèmes scientifiques pourraient céder — ou résister.',
+    challenge: 'La science produit plus de données et de publications qu’aucune équipe ne peut en lire ; certaines questions exigent d’explorer des espaces de possibilités immenses.',
+    discovery:
+      'Base documentée : AlphaFold a montré en 2021 qu’un réseau de neurones peut résoudre en grande partie un problème scientifique ouvert depuis des décennies, à condition de disposer de données ouvertes de grande qualité.',
+    impact: 'Des hypothèses testées plus vite en chimie, en science des matériaux ou en biologie, avec des chercheurs qui gardent la main sur les questions et la vérification.',
+    contributors: 'Laboratoires publics et privés, communautés qui produisent et partagent les données, enseignantes et enseignants.',
+    limits: 'Un succès dans un domaine riche en données ne se transpose pas forcément ailleurs. Les prédictions doivent toujours être vérifiées par l’expérience.',
+    next: 'Décider collectivement de ce qui doit rester ouvert et vérifiable.',
+    assumptions: [
+      'Les données scientifiques restent ouvertes et de bonne qualité.',
+      'Les prédictions sont systématiquement confrontées à l’expérience.',
+      'Les outils sont accessibles au-delà de quelques grandes entreprises.',
+      'La consommation d’énergie du calcul reste soutenable.',
+    ],
+    obstacles: ['Résultats non reproductibles', 'Concentration des moyens de calcul', 'Coût énergétique', 'Excès de confiance dans la machine'],
+    levers: ['recherche', 'education', 'acces', 'energie'],
+    sources: [
+      {
+        label: 'Jumper J. et al., Nature 596, 583–589 (2021)',
+        detail: 'Le précédent sur lequel s’appuie ce scénario.',
+        url: 'https://doi.org/10.1038/s41586-021-03819-2',
+      },
+    ],
+    interactive: 'future',
+    asset: ORIGINAL,
+  },
+  {
+    id: 'f-biosignatures',
+    title: 'Sommes-nous seuls ?',
+    short: 'Signes de vie',
+    year: 2040,
+    dateLabel: 'Années 2040',
+    world: 'inconnu',
+    evidence: 'question',
+    archetype: 'futur',
+    hook: 'Personne ne sait si la question aura une réponse en 2046.',
+    challenge: 'Détecter, à des années-lumière, la trace chimique d’une activité biologique dans l’atmosphère d’une planète — et exclure toutes les explications non vivantes.',
+    discovery:
+      'Base documentée : le télescope Webb analyse déjà la composition de l’atmosphère de certaines exoplanètes. Des observatoires plus sensibles, conçus pour les planètes semblables à la Terre, sont à l’étude.',
+    impact: 'Une détection solide changerait notre regard sur la place de la vie dans l’Univers. Une absence durable de signal serait, elle aussi, une information.',
+    contributors: 'Astronomes, chimistes, biologistes, agences spatiales, et le débat public sur ce que constituerait une preuve.',
+    limits: 'Aucune détection confirmée à ce jour. Un signal ambigu pourrait rester débattu pendant des décennies.',
+    next: 'Définir à l’avance des critères de preuve partagés.',
+    assumptions: [
+      'De nouveaux observatoires sont financés et lancés.',
+      'Des planètes rocheuses proches possèdent une atmosphère observable.',
+      'La communauté s’accorde sur ce qui constitue une preuve.',
+    ],
+    obstacles: ['Signaux à la limite du détectable', 'Fausses pistes chimiques', 'Coût et durée des missions'],
+    levers: ['recherche', 'cooperation'],
+    sources: [
+      {
+        label: 'Gardner J. P. et al., Publications of the Astronomical Society of the Pacific 135, 068001 (2023)',
+        detail: 'Objectifs scientifiques de Webb, dont l’étude des atmosphères d’exoplanètes.',
+        url: 'https://doi.org/10.1088/1538-3873/acd1b5',
+      },
+    ],
+    interactive: 'future',
+    asset: ORIGINAL,
+  },
+  {
+    id: 'f-fusion',
+    title: 'La fusion sur le réseau ?',
+    short: 'Électricité de fusion',
+    year: 2042,
+    dateLabel: 'Années 2040',
+    world: 'transformation',
+    evidence: 'imagine',
+    archetype: 'futur',
+    hook: 'De l’ignition en laboratoire à la centrale : un chemin long, peut-être très long.',
+    challenge: 'Passer d’un tir expérimental isolé à une machine qui produit de l’électricité en continu, de façon fiable et à un coût acceptable.',
+    discovery:
+      'Base documentée : en décembre 2022, une expérience de fusion par laser libère plus d’énergie que le laser n’en a fourni à la cible. C’est un résultat de physique, pas un prototype de centrale.',
+    impact: 'Si elle aboutissait, la fusion offrirait une source d’électricité pilotable et sans émissions de CO₂ à l’usage.',
+    contributors: 'Laboratoires publics, projets internationaux, entreprises privées, ingénieures et ingénieurs des matériaux.',
+    limits: 'Rien ne permet d’affirmer qu’une centrale fonctionnera en 2046. Les énergies renouvelables, elles, existent déjà.',
+    next: 'Ne pas attendre la fusion pour agir sur le climat.',
+    assumptions: [
+      'Les gains d’énergie augmentent de plusieurs ordres de grandeur.',
+      'Des matériaux résistent durablement aux conditions du réacteur.',
+      'Le coût devient compétitif face à des renouvelables de moins en moins chères.',
+    ],
+    obstacles: ['Rendement global de l’installation', 'Tenue des matériaux', 'Production du combustible', 'Coût'],
+    levers: ['recherche', 'energie', 'cooperation'],
+    sources: [
+      {
+        label: 'Abu-Shawareb H. et al., Physical Review Letters 132, 065102 (2024)',
+        detail: 'Le résultat expérimental de 2022 qui sert de point de départ.',
+        url: 'https://doi.org/10.1103/PhysRevLett.132.065102',
+      },
+    ],
+    interactive: 'future',
+    asset: ORIGINAL,
+  },
+  {
+    id: 'f-ozone',
+    title: 'Un ciel réparé',
+    short: 'Ozone rétabli',
+    year: 2045,
+    dateLabel: 'Vers 2040 – 2066',
+    world: 'planete',
+    evidence: 'plausible',
+    archetype: 'futur',
+    hook: 'Une projection scientifique publiée : la couche d’ozone pourrait retrouver son état de 1980.',
+    challenge: 'Tenir sur plusieurs générations un engagement pris en 1987.',
+    discovery:
+      'Base documentée : l’évaluation scientifique OMM/PNUE de 2022 estime que, si les politiques actuelles sont maintenues, l’ozone reviendrait aux valeurs de 1980 vers 2040 sur la majeure partie du globe, vers 2045 au-dessus de l’Arctique et vers 2066 au-dessus de l’Antarctique.',
+    impact: 'Moins d’ultraviolets nocifs à la surface, et un exemple concret de réparation à l’échelle planétaire.',
+    contributors: 'Les 198 Parties au Protocole de Montréal, les réseaux de mesure atmosphérique, l’industrie qui a changé de procédés.',
+    limits: 'La projection suppose que les règles restent respectées. Des émissions illégales, de grandes éruptions ou certains projets d’intervention sur le climat pourraient la retarder.',
+    next: 'Appliquer la même constance aux gaz à effet de serre.',
+    assumptions: [
+      'Les Parties continuent de respecter le Protocole de Montréal.',
+      'Aucune émission illégale massive ne réapparaît.',
+      'Aucune perturbation majeure de la stratosphère ne survient.',
+    ],
+    obstacles: ['Émissions non déclarées', 'Éruptions volcaniques majeures', 'Interactions avec le changement climatique'],
+    levers: ['nature', 'cooperation'],
+    sources: [
+      {
+        label: 'OMM/PNUE, Scientific Assessment of Ozone Depletion: 2022',
+        detail: 'Dates de rétablissement attendues selon les régions.',
+        url: 'https://csl.noaa.gov/assessments/ozone/2022/executivesummary/',
+      },
+    ],
+    interactive: 'future',
+    asset: ORIGINAL,
+  },
+  {
+    id: 'f-bibliotheque',
+    title: 'Une mémoire commune, ouverte à tous',
+    short: 'Savoir ouvert',
+    year: 2046,
+    dateLabel: '2046',
+    world: 'humanite',
+    evidence: 'imagine',
+    archetype: 'futur',
+    hook: 'Et si, en 2046, le savoir de l’humanité était accessible à chacun, dans sa langue et selon ses besoins ?',
+    challenge: 'Une grande partie des connaissances reste payante, écrite dans peu de langues et mal adaptée aux personnes handicapées.',
+    discovery:
+      'Base documentée : la Convention de 2006 fait de l’accès à l’information un droit ; le Traité de Marrakech de 2013 lève des obstacles pour les lecteurs aveugles ou malvoyants. Le reste est une hypothèse d’anticipation.',
+    impact: 'Un musée comme celui-ci n’aurait plus besoin d’une « version accessible » : tout le serait par conception.',
+    contributors: 'Bibliothécaires, enseignants, traductrices et traducteurs, communautés du logiciel et du savoir libres — et vous.',
+    limits: 'Rien n’indique que cela arrivera. L’ouverture peut reculer, et l’abondance d’information ne garantit ni sa fiabilité ni sa compréhension.',
+    next: 'Le futur n’est pas encore une archive. Il reste à écrire.',
+    assumptions: [
+      'La recherche financée par le public est publiée en accès ouvert.',
+      'L’accessibilité est prise en compte dès la conception des outils.',
+      'Les langues peu dotées disposent de ressources numériques de qualité.',
+      'L’éducation donne à chacun les moyens d’évaluer une source.',
+    ],
+    obstacles: ['Fracture numérique', 'Désinformation', 'Modèles économiques fermés', 'Langues laissées de côté'],
+    levers: ['education', 'acces', 'cooperation'],
+    sources: [
+      {
+        label: 'Nations unies, Convention relative aux droits des personnes handicapées, chapitre IV-15',
+        detail: 'Fondement juridique de l’accès à l’information comme droit.',
+        url: 'https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=IV-15&chapter=4',
+      },
+    ],
+    interactive: 'future',
+    asset: ORIGINAL,
+  },
+];
+
+/** Questions ouvertes présentées dans la finale 2046. */
+export const OPEN_QUESTIONS: { q: string; note: string }[] = [
+  {
+    q: 'Saurons-nous partager les bénéfices des découvertes aussi vite que nous les faisons ?',
+    note: 'Vaccins, thérapies géniques, énergie bon marché : l’accès reste la limite la plus souvent citée dans ce musée.',
+  },
+  {
+    q: 'Les engagements pris pour le climat et le vivant seront-ils tenus ?',
+    note: 'Les cibles de 2030 existent. Leur réalisation dépend de choix qui n’ont pas encore été faits.',
+  },
+  {
+    q: 'Quelle place voulons-nous donner aux machines dans la production du savoir ?',
+    note: 'Une prédiction n’est pas une preuve : qui vérifie, et comment ?',
+  },
+  {
+    q: 'Jusqu’où modifier le vivant ?',
+    note: 'Soigner une maladie et transformer une lignée ne posent pas les mêmes questions.',
+  },
+  {
+    q: 'Sommes-nous seuls ?',
+    note: 'Les instruments progressent. La réponse, elle, n’appartient à aucun calendrier.',
+  },
+];
